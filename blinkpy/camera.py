@@ -431,6 +431,7 @@ class BlinkCamera:
             self.camera_id,
             camera_type=self.camera_type,
         )
+        _LOGGER.info("Response from server '%s'", response)
         if not response["server"].startswith("immis://"):
             raise NotImplementedError("Unsupported: {}".format(response["server"]))
         return BlinkLiveStream(self, response)
